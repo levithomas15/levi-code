@@ -290,3 +290,113 @@ main {
   white-space: pre;
   overflow-x: auto;
 }
+
+/* ===== Werbe-Banner unten (für Pokémon Booster) ===== */
+#werbung {
+  display: flex;
+  justify-content: center;
+  padding: 8px 12px;
+  background: var(--flaeche);
+  border-top: 1px solid var(--rand);
+}
+
+#pt-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 728px;
+  height: 56px;
+  padding: 0 16px;
+  background: linear-gradient(115deg, #1e1b4b, #312e81 55%, #4c1d95);
+  border-radius: 10px;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+/* Der Regenbogen-Streifen unten am Banner */
+#pt-banner::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: linear-gradient(100deg, #f59e0b, #ef4444, #ec4899, #8b5cf6, #3b82f6, #22d3ee, #f59e0b);
+}
+
+/* Der wandernde Glanz, wie auf einer glänzenden Karte */
+#pt-banner::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -80px;
+  width: 60px;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  animation: pt-glanz 3.5s ease-in-out infinite;
+}
+@keyframes pt-glanz {
+  0%   { left: -80px; }
+  60%  { left: 110%; }
+  100% { left: 110%; }
+}
+
+/* Der kleine Ball links im Banner */
+.pt-ball {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(#ef4444 0 44%, #1f2937 44% 56%, #ffffff 56% 100%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+.pt-ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 3px solid #1f2937;
+  border-radius: 50%;
+}
+
+.pt-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.pt-titel {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.pt-untertitel {
+  font-size: 11px;
+  color: #c7d2fe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-knopf {
+  flex: none;
+  margin-left: auto;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  color: #451a03;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#pt-banner:hover .pt-knopf { background: linear-gradient(180deg, #fde047, #fbbf24); }
