@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levi-Code ⚡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Kopfzeile: Logo, Sprach-Tabs, Knöpfe ===== -->
+  <header>
+    <div id="logo">⚡ Levi-Code</div>
+
+    <nav id="tabs">
+      <button class="tab aktiv" data-sprache="html">HTML</button>
+      <button class="tab" data-sprache="css">CSS</button>
+      <button class="tab" data-sprache="js">JS</button>
+    </nav>
+
+    <div id="kopf-rechts">
+      <button id="befehle-knopf">📖 <span data-i18n="befehle">Befehle</span></button>
+      <button id="sprach-knopf" title="Sprache wechseln">🌍 DE</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Linke Seite: der Editor ===== -->
+    <section id="editor-seite">
+      <div id="zeilennummern">1</div>
+
+      <div id="editor-container">
+        <!-- Die bunte Kopie des Codes (nur Anzeige, nicht anklickbar) -->
+        <pre id="highlight" aria-hidden="true"><code id="highlight-code"></code></pre>
+
+        <!-- Das echte Eingabefeld: liegt GENAU darüber, Schrift unsichtbar -->
+        <textarea id="eingabe" spellcheck="false" autocomplete="off"
+                  autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+
+        <!-- Der Tippfehler-Vorschlag ("Meinst du <button>?") -->
+        <div id="tooltip" class="versteckt">
+          <span id="tooltip-frage" data-i18n="meinstDu">Meinst du</span>
+          <button id="tooltip-vorschlag"></button>
+          <span>?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Rechte Seite: die Live-Vorschau ===== -->
+    <section id="vorschau-seite">
+      <div id="vorschau-leiste">👀 <span data-i18n="vorschau">Vorschau</span></div>
+      <iframe id="vorschau" sandbox="allow-scripts" title="Vorschau"></iframe>
+    </section>
+
+    <!-- ===== Befehls-Übersicht (schiebt sich von rechts rein) ===== -->
+    <aside id="befehls-panel">
+      <div id="panel-kopf">
+        <input id="befehle-suche" type="text" placeholder="Befehl suchen…">
+        <button id="panel-zu" title="Schließen">✕</button>
+      </div>
+      <p id="panel-hinweis" data-i18n="hinweis">Klicke auf einen Befehl, um sein Beispiel in den Editor einzufügen.</p>
+      <div id="befehle-liste"></div>
+    </aside>
+  </main>
+
+  <script src="js/daten.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/korrektur.js"></script>
+  <script src="js/vorschau.js"></script>
+  <script src="js/befehle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
